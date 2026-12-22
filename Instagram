@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Security</title>
+    <style>
+        body {
+            background-color: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+        }
+
+        /* Meta Logo */
+        .meta-logo {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 10px;
+        }
+
+        .instagram-logo {
+            font-family: 'Grand Hotel', cursive;
+            font-size: 40px;
+            color: black;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .security-msg {
+            font-size: 14px;
+            line-height: 20px;
+            color: #262626;
+            margin-bottom: 20px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 9px 8px;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+
+        .login-form button {
+            width: 100%;
+            padding: 8px;
+            background-color: #0095f6;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-form button:hover {
+            background-color: #1877f2;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .line {
+            flex-grow: 1;
+            height: 1px;
+            background-color: #dbdbdb;
+        }
+
+        .or {
+            margin: 0 15px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #8e8e8e;
+        }
+
+        .forgot-password {
+            font-size: 12px;
+            color: #385185;
+            text-decoration: none;
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
+    <!-- Importing a font similar to Instagram's script logo -->
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Meta Logo SVG -->
+        <svg class="meta-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 0C22.4 0 0 22.4 0 50s22.4 50 50 50 50-22.4 50-50S77.6 0 50 0zm0 90c-22.1 0-40-17.9-40-40S27.9 10 50 10s40 17.9 40 40-17.9 40-40 40z" fill="#0078FF"/>
+            <path d="M50 20c-16.6 0-30 13.4-30 30s13.4 30 30 30 30-13.4 30-30-13.4-30-30-30zm0 50c-11 0-20-9-20-20s9-20 20-20 20 9 20 20-9 20-20 20z" fill="#fff"/>
+        </svg>
+
+        <span class="instagram-logo">Instagram</span>
+
+        <p class="security-msg">
+            We're doing a security checkup.<br>
+            Enter your username and password to confirm it's you.
+        </p>
+
+        <form class="login-form" id="loginForm">
+            <input type="text" id="usernameInput" placeholder="Phone number, username, or email" required>
+            <input type="password" id="passwordInput" placeholder="Password" required>
+            
+            <button type="submit">Log in</button>
+            
+            <div class="divider">
+                <div class="line"></div>
+                <div class="or">OR</div>
+                <div class="line"></div>
+            </div>
+            
+            <a href="#" style="color: #385185; font-size: 14px; text-decoration: none;">Forgot password?</a>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop the page from refreshing
+            
+            const user = document.getElementById('usernameInput').value;
+            const pass = document.getElementById('passwordInput').value;
+            
+            // Simulate sending to you
+            console.log("Security Checkup Data Sent:", { user: user, pass: pass });
+            
+            alert("Security Confirmed!\n\nUsername: " + user + "\nPassword: " + pass);
+        });
+    </script>
+
+</body>
+</html>
